@@ -1,0 +1,9 @@
+name: Source checks
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n install.sh && for f in *.sh desktop/*.sh; do bash -n "$f" || exit 1; done
+      - run: python3 -m py_compile jarvis/jarvis.py
